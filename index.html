@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Easy Tech Solutions — White Bluff, TX</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Friendly, affordable tech help for White Bluff, TX neighbors." />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --bg-card: #ffffff;
+      --accent: #2f8f5f;
+      --accent-soft: #e0f2e9;
+      --accent-dark: #1f6b46;
+      --text-main: #24323a;
+      --text-soft: #5c6b73;
+      --border-soft: #e0ded8;
+      --shadow-soft: 0 10px 25px rgba(0,0,0,0.06);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(circle at top left, #fdfaf5, #f3efe8);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 244, 239, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(224, 222, 216, 0.8);
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0.7rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    nav img {
+      height: 46px;
+      width: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+
+    .brand-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.03em;
+      color: var(--accent-dark);
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .nav-links a {
+      margin-left: 1rem;
+      text-decoration: none;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 1.5rem;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--accent-dark);
+      margin-top: 0;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-dark);
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 2rem;
+      padding: 2.2rem 2rem;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #fdfaf5, #f1f7f3);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      margin: 1.5rem 0 2.5rem;
+    }
+
+    .hero-left h1 {
+      font-size: 2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-tagline {
+      font-size: 1rem;
+      color: var(--text-soft);
+      margin-bottom: 1rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .badge {
+      font-size: 0.8rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.7rem 1.4rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 18px rgba(47, 143, 95, 0.35);
+      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(31, 107, 70, 0.4);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      background: rgba(255,255,255,0.8);
+      text-decoration: none;
+      color: var(--text-soft);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .btn-ghost span {
+      font-size: 1rem;
+    }
+
+    .hero-note {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .hero-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 1rem 1.2rem;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.04);
+      font-size: 0.9rem;
+    }
+
+    .hero-card-title {
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 0.4rem;
+    }
+
+    .metric-pill {
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      font-size: 0.8rem;
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    .section {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      max-width: 600px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.2rem;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.03);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      font-size: 1.1rem;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent-dark);
+    }
+
+    .card-sub {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      margin-bottom: 0.4rem;
+    }
+
+    ul {
+      padding-left: 1.1rem;
+      margin: 0.3rem 0 0.2rem;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    li + li {
+      margin-top: 0.15rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 0.3rem;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 0.6rem;
+    }
+
+    .faq-q {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+      color: var(--accent-dark);
+    }
+
+    .faq-a {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .highlight-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.2rem;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.03);
+      font-size: 0.9rem;
+    }
+
+    .highlight-title {
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 1.3rem 1.4rem;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+
+    .contact-note {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin-bottom: 0.8rem;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      border-top: 1px solid var(--border-soft);
+      background: rgba(247, 244, 239, 0.9);
+    }
+
+    footer span {
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 1.6rem 1.3rem;
+      }
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+      }
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+      }
+      main {
+        padding: 1.1rem;
+      }
+      .two-column {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <div class="nav-left">
+      <img src="logo.png" alt="Easy Tech Solutions Logo">
+      <div>
+        <div class="brand-title">Easy Tech Solutions</div>
+        <div class="brand-sub">White Bluff, TX • Neighborhood Tech Help</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#bundles">Bundles</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-left">
+      <div class="section-label">Welcome, neighbors</div>
+      <h1>Friendly Tech Help for White Bluff</h1>
+      <p class="hero-tagline">
+        Simple, affordable tech support for everyday devices — from a neighbor you can trust.
+      </p>
+
+      <div class="hero-badges">		
+        <div class="badge">📍 White Bluff, TX</div>
+        <div class="badge">✅ Clear, upfront pricing</div>
+        <div class="badge">🧰 Drop‑off & house visits</div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://nextdoor.com/page/easy-tech-solutions-whitney-tx/" target="_blank" rel="noopener">
+  💬 Message Me on Nextdoor </a>
+        </a>
+        <a class="btn-ghost" href="#services">
+          <span>👀 View Services</span>
+        </a>
+      </div>
+
+      <p class="hero-note">
+        All communication and scheduling is handled safely through Nextdoor.
+      </p>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hero-card-title">What I can help with</div>
+        <ul>
+          <li>TVs stuck on the wrong input</li>
+          <li>Remotes that won’t cooperate</li>
+          <li>Streaming apps and smart TVs</li>
+          <li>Printers, Wi‑Fi, and simple computer issues</li>
+          <li>Smart plugs and basic smart home setup</li>
+        </ul>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-title">Why neighbors choose Easy Tech</div>
+        <div class="hero-metrics">
+          <div class="metric-pill">💸 Affordable, simple pricing</div>
+          <div class="metric-pill">📦 Convenient drop‑off option</div>
+          <div class="metric-pill">🧑‍💻 Patient, step‑by‑step help</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section">
+    <div class="section-header">
+      <div class="section-label">Services</div>
+      <h2>Everyday Tech Help for Your Home</h2>
+      <p class="section-subtitle">
+        I focus on simple, practical tech problems that come up in everyday life — the things that are too small for a repair shop, but too frustrating to ignore.
+      </p>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">📦</div>
+          <div>
+            <div class="card-title">Small Jobs</div>
+            <div class="card-sub">$8 • Best for quick fixes</div>
+          </div>
+        </div>
+        <ul>
+          <li>Drop‑off device fixes</li>
+          <li>App installs & updates</li>
+          <li>Remote programming</li>
+          <li>Streaming app setup</li>
+        </ul>
+        <div class="pill">Most popular for drop‑offs</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🏠</div>
+          <div>
+            <div class="card-title">Medium Jobs</div>
+            <div class="card-sub">$12 • In‑home help</div>
+          </div>
+        </div>
+        <ul>
+          <li>House visits for TV or Wi‑Fi</li>
+          <li>Printer setup and troubleshooting</li>
+          <li>TV input/source issues</li>
+          <li>Basic computer cleanup</li>
+        </ul>
+        <div class="pill">Great for “come take a look” jobs</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🧰</div>
+          <div>
+            <div class="card-title">Large Jobs</div>
+            <div class="card-sub">$15+ • Bigger projects</div>
+          </div>
+        </div>
+        <ul>
+          <li>Multiple device setups</li>
+          <li>Smart home bundles</li>
+          <li>Drop‑off + house visit combos</li>
+        </ul>
+        <div class="pill">Priced based on time and complexity</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUNDLES -->
+  <section id="bundles" class="section">
+    <div class="section-header">
+      <div class="section-label">Bundles</div>
+      <h2>Simple Bundles Neighbors Love</h2>
+      <p class="section-subtitle">
+        Bundles make it easy to get more done in one visit, with clear pricing and no surprises.
+      </p>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">💡</div>
+          <div class="card-title">Smart Home Starter — $20</div>
+        </div>
+        <p class="card-sub">
+          Perfect if you’re just getting started with smart plugs or smart devices.
+        </p>
+        <ul>
+          <li>Set up 2 smart plugs</li>
+          <li>Connect them to Wi‑Fi</li>
+          <li>Show you how to use the app</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">📺</div>
+          <div class="card-title">TV + Remote Fix — $15</div>
+        </div>
+        <p class="card-sub">
+          For TVs that “just won’t go to the right thing.”
+        </p>
+        <ul>
+          <li>Fix input/source issues</li>
+          <li>Program or re‑sync your remote</li>
+          <li>Adjust basic picture settings</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">📱</div>
+          <div class="card-title">Phone Tune‑Up — $12</div>
+        </div>
+        <p class="card-sub">
+          Great for phones that feel slow or cluttered.
+        </p>
+        <ul>
+          <li>Clean up storage</li>
+          <li>Remove unused apps</li>
+          <li>Update apps and basic settings</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING & GUARANTEES -->
+  <section id="pricing" class="section">
+    <div class="two-column">
+      <div>
+        <div class="section-header">
+          <div class="section-label">Pricing & schedule</div>
+          <h2>Clear, Simple Pricing</h2>
+          <p class="section-subtitle">
+            No hidden fees, no surprise charges — just straightforward pricing based on the size of the job.
+          </p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Pricing</h3>
+            <p><strong>Small Jobs:</strong> $8</p>
+            <p><strong>Medium Jobs:</strong> $12</p>      
+            <p><strong>Large Jobs:</strong> $15 and up</p>
+          </div>
+
+          <div class="card">
+            <h3>Weekly Schedule</h3>
+            <p><strong>Available days:</strong><br>
+              Monday, Tuesday, Thursday, Friday, Saturday
+            </p>
+            <p><strong>Drop‑offs:</strong> 9:00 AM – 7:00 PM</p>
+            <p><strong>House visits:</strong> 4:00 PM – 7:00 PM</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <div class="highlight-title">Satisfaction Guarantee</div>
+        <p>
+          <strong>If I can’t fix it, you don’t pay.</strong><br>
+          I’ll always be honest about what I can and can’t do. If a problem turns out to be something outside what I’m able to handle, there’s no charge.
+        </p>
+
+        <div class="highlight-title" style="margin-top:0.7rem;">Referral Thank‑You</div>
+        <p>
+          If you refer a neighbor and they book a service, you get
+          <strong>$2 off</strong> your next visit or drop‑off.
+        </p>
+      </div>
+    </div>
+  </section>
+<!-- WHAT I DON'T DO -->
+<section id="dont" class="section">
+  <div class="section-header">
+    <div class="section-label">What I don't do</div>
+    <h2>Things I Don’t Work On</h2>
+    <p class="section-subtitle">
+      To keep everything safe, simple, and affordable, here are the things that are outside what I offer.
+    </p>
+  </div>
+
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🛠️</div>
+        <div class="card-title">Hardware Repairs</div>
+      </div>
+      <ul>
+        <li>No broken screens</li>
+        <li>No water‑damaged devices</li>
+        <li>No soldering or internal repairs</li>
+        <li>No opening phones, laptops, or TVs</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🔐</div>
+        <div class="card-title">Sensitive Accounts</div>
+      </div>
+      <ul>
+        <li>No banking or financial apps</li>
+        <li>No passwords or account recovery</li>
+        <li>No tax or medical portals</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">⚠️</div>
+        <div class="card-title">Unsafe Installs</div>
+      </div>
+      <ul>
+        <li>No illegal streaming apps</li>
+        <li>No pirated software</li>
+        <li>No jailbreaking or hacking</li>
+        <li>No bypassing parental controls</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🏠</div>
+        <div class="card-title">Home Wiring</div>
+      </div>
+      <ul>
+        <li>No drilling or mounting</li>
+        <li>No running cables through walls</li>
+        <li>No attic or crawlspace work</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🔧</div>
+        <div class="card-title">Appliances</div>
+      </div>
+      <ul>
+        <li>No washer/dryer repairs</li>
+        <li>No refrigerators or ovens</li>
+        <li>No large appliance troubleshooting</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">📺</div>
+        <div class="card-title">Very Old Devices</div>
+      </div>
+      <ul>
+        <li>No guaranteed results</li>
+        <li>Support depends on device age</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <div class="section-header">
+      <div class="section-label">FAQ</div>
+      <h2>Questions Neighbors Often Ask</h2>
+      <p class="section-subtitle">
+        If you’re unsure about anything, you can always send me a quick message on Nextdoor — I’m happy to answer.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">How long do drop‑offs usually take?</div>
+      <div class="faq-a">
+        Most drop‑off jobs are finished within 1–3 hours, depending on the issue and how many devices I’m working on that day.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">How do I pay?</div>
+      <div class="faq-a">
+        Payment is handled safely through Nextdoor messaging. Once the job is done, I’ll let you know the total and we’ll complete payment there.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Do you work with older devices?</div>
+      <div class="faq-a">
+        Yes — I’m happy to work with older TVs, remotes, and computers, as long as they still power on and function at a basic level.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">What if you can’t fix the problem?</div>
+      <div class="faq-a">
+        If I’m not able to fix the issue or it turns out to be something outside what I can safely handle, you don’t pay anything for that visit or drop‑off.
+      </div>
+    </div>
+  </section>
+<!-- ABOUT ME -->
+<section id="about" class="section">
+  <div class="section-header">
+    <div class="section-label">About me</div>
+    <h2>Who I Am</h2>
+    <p class="section-subtitle">
+      A quick introduction so you know who’s helping you with your tech.
+    </p>
+  </div>
+
+  <div class="highlight-box">
+    <div class="highlight-title">Hi, I'm Cameron!</div>
+    <p>
+      I’m a 13‑year‑old neighbor here in White Bluff who enjoys helping people with everyday tech problems. 
+      I started Easy Tech Solutions because I noticed a lot of small issues — like TV inputs, remotes, apps, 
+      and Wi‑Fi — don’t really need a repair shop or an expensive service visit.
+    </p>
+
+    <p>
+      I keep things simple, friendly, and affordable. All communication and scheduling is done through 
+      Nextdoor, and a parent is aware of all appointments for safety.
+    </p>
+
+    <p>
+      If you ever have a question or aren’t sure whether I can help with something, feel free to message me — 
+      I’m always happy to take a look.
+    </p>
+  </div>
+</section>
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="section-header" style="text-align:center;">
+      <div class="section-label">Get in touch</div>
+      <h2>Ready to Fix That Tech Headache?</h2>
+      <p class="section-subtitle" style="margin: 0 auto; max-width: 520px;">
+        The easiest way to get started is to send me a quick message on Nextdoor with what you need help with.
+      </p>
+    </div>
+
+    <div class="contact-card">
+      <p class="contact-note">
+        I’m a local neighbor in White Bluff, and I keep all communication and scheduling through Nextdoor for everyone’s safety and peace of mind.
+      </p>
+      <p class="contact-note" style="font-weight:600; color:#1f6b46;">
+       Please note: I am 13 years old and offer simple, safe tech help with a parent aware of all appointments.
+      </p>
+
+      <a class="btn-primary" href="https://nextdoor.com" target="_blank" rel="noopener">
+        💬 Message Me on Nextdoor
+      </a>
+      <p class="contact-note" style="margin-top:0.8rem;">
+        You can mention this website when you message so I know where you found me.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>Easy Tech Solutions</span> • White Bluff, TX<br>
+  Friendly neighborhood tech help for everyday life.
+</footer>
+
+</body>
+</html>
